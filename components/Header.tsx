@@ -1,56 +1,54 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { Menu, X } from "lucide-react";
 import { site } from "@/data/content";
+
+const links = [
+  { href: "/menu", label: "Menu" },
+  { href: "/about", label: "About" },
+  { href: "/experience", label: "Experience" },
+  { href: "/reservations", label: "Reservations" },
+];
 
 export default function Header() {
   const [open, setOpen] = useState(false);
 
-  const links = [
-    { href: "#about", label: "About" },
-    { href: "#menu", label: "Menu" },
-    { href: "#gallery", label: "Gallery" },
-    { href: "#contact", label: "Contact" },
-  ];
-
   return (
-    <header className="fixed top-0 inset-x-0 z-50 bg-cream/90 backdrop-blur-md border-b border-charcoal/5">
+    <header className="fixed top-0 inset-x-0 z-50 bg-parchment/90 backdrop-blur-md border-b border-ink/5">
       <div className="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
-        <a href="#" className="font-serif text-2xl tracking-tight">
+        <Link href="/" className="font-display text-2xl tracking-tight">
           {site.name}
-        </a>
+        </Link>
 
         <nav className="hidden md:flex items-center gap-10 text-sm tracking-wide">
           {links.map((l) => (
-            <a key={l.href} href={l.href} className="hover:text-terracotta transition-colors">
+            <Link key={l.href} href={l.href} className="hover:text-ember transition-colors">
               {l.label}
-            </a>
+            </Link>
           ))}
-          <a
-            href="#contact"
-            className="bg-terracotta text-cream px-5 py-2.5 rounded-full text-sm hover:bg-terracotta/90 transition-colors"
+          <Link
+            href="/reservations"
+            className="bg-ink text-parchment px-5 py-2.5 text-sm hover:bg-ember transition-colors"
           >
             Reserve
-          </a>
+          </Link>
         </nav>
 
-        <button className="md:hidden" onClick={() => setOpen(!open)} aria-label="Menu">
+        <button className="md:hidden" onClick={() => setOpen(!open)}>
           {open ? <X size={24} /> : <Menu size={24} />}
         </button>
       </div>
 
       {open && (
-        <div className="md:hidden border-t border-charcoal/5 bg-cream">
-          <div className="px-6 py-6 flex flex-col gap-5">
+        <div className="md:hidden border-t border-ink/5 bg-parchment">
+          <div className="px-6 py-8 flex flex-col gap-6 text-lg">
             {links.map((l) => (
-              <a key={l.href} href={l.href} onClick={() => setOpen(false)} className="text-lg">
+              <Link key={l.href} href={l.href} onClick={() => setOpen(false)}>
                 {l.label}
-              </a>
+              </Link>
             ))}
-            <a href="#contact" onClick={() => setOpen(false)} className="text-terracotta font-medium">
-              Reserve a Table
-            </a>
           </div>
         </div>
       )}

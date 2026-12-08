@@ -1,18 +1,13 @@
-# Ember & Oak
+# Ember & Oak — Enhanced
 
-A premium modern restaurant website built with Next.js and Tailwind CSS.
+Multi-page restaurant site with refined motion and a distinctive colour system.
 
-## Features
-- Fully responsive
-- Clean, professional design
-- Easy to customize (all content in `/data`)
-- Ready for Netlify deployment
+## Pages
+- `/` — Home
+- `/menu` — Full menu
+- `/about` — Story and hours
+- `/experience` — Fire, seasons, private dining
+- `/reservations` — Booking form + WhatsApp
 
-## Local Development
-```bash
-npm install
-npm run dev
-```
-
-## Deployment
-Deployed on Netlify. Connect your GitHub repo and it will build automatically.
+## Deploy
+Push to GitHub and connect to Netlify. It auto-detects Next.js.
